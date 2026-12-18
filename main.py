@@ -20,6 +20,8 @@ import sys
 def main() -> int:
     here = os.path.dirname(os.path.abspath(__file__))
     src = os.path.join(here, "entry.jpg")
+    if not os.path.isfile(src):
+        raise SystemExit(f"shipped entry image missing: {src}")
     out = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.png"
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     shutil.copyfile(src, out)
